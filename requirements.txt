@@ -1,28 +1,39 @@
 # ==============================================================================
-# AI-Powered UPI Fraud Detection - Python 3.13 Compatible Dependencies
-# All listed packages provide pre-built binary wheels on Windows (No C++ compiler needed)
+# AI-Powered UPI Fraud Detection - Python 3.13 & Streamlit Cloud Dependencies
+# All listed packages provide pre-built binary wheels (No C++ compiler or libGL needed)
 # ==============================================================================
 
 # Core Numerical & Data Processing
 numpy>=2.1.0
 pandas>=2.2.3
 
-# Machine Learning & Imbalance Handling
+# Machine Learning, Explainability & Imbalance Handling
 scikit-learn>=1.5.2
 imbalanced-learn>=0.12.4
 xgboost>=2.1.2
+shap>=0.46.0
 joblib>=1.4.2
 
-# Natural Language Processing
+# Graph Analysis & Natural Language Processing
+networkx>=3.4.2
 nltk>=3.9.1
 
-# Data Visualization & Exploratory Analysis
+# Data Visualization, QR Decoding & Media
 matplotlib>=3.9.2
 seaborn>=0.13.2
 plotly>=5.24.1
+pillow>=10.4.0
+opencv-python-headless>=4.10.0
 
-# Web Application Framework
+# Web Application Framework, Config & Optional Cloud LLM
 streamlit>=1.39.0
+python-dotenv>=1.0.1
+google-genai>=0.3.0
+
+# Optional Microservice API Gateway
+fastapi>=0.115.0
+pydantic>=2.9.0
+uvicorn>=0.32.0
 
 # Document & Report Generation
 fpdf2>=2.8.0

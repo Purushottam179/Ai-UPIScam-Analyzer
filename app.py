@@ -9,10 +9,13 @@ cohesive, production-grade cybersecurity interface.
 from pathlib import Path
 import os
 import streamlit as st
-import dotenv
 
-# Load environment variables (e.g., GEMINI_API_KEY) from .env if present
-dotenv.load_dotenv()
+try:
+    import dotenv
+    # Load environment variables (e.g., GEMINI_API_KEY) from .env if present
+    dotenv.load_dotenv()
+except ImportError:
+    pass
 
 from src.services.fraud_detector import UPIFraudDetector
 from src.services.message_analyzer import MessageAnalyzer
@@ -60,6 +63,18 @@ def load_message_analyzer() -> MessageAnalyzer:
     return MessageAnalyzer()
 
 
+def _hydrate_cloud_secrets() -> None:
+    """Copy Streamlit Cloud Secrets into os.environ when .env is absent."""
+    for secret_key in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY"):
+        if not os.environ.get(secret_key):
+            try:
+                val = st.secrets.get(secret_key)
+                if val:
+                    os.environ[secret_key] = str(val)
+            except Exception:
+                pass
+
+
 def main() -> None:
     """Main application orchestrator."""
     # 1. Configure Streamlit Page
@@ -69,6 +84,9 @@ def main() -> None:
         layout="wide",
         initial_sidebar_state="expanded"
     )
+
+    # Hydrate Streamlit Community Cloud secrets if configured
+    _hydrate_cloud_secrets()
 
     # 2. Inject Theming & Styles
     inject_custom_styles()
