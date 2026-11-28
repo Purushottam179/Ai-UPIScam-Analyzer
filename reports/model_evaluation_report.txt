@@ -1,0 +1,108 @@
+================================================================================
+ADVANCED MODEL EVALUATION & PERFORMANCE OPTIMIZATION REPORT
+Project: AI-Powered UPI Fraud Detection: Detect a Scam Before the User Sends Money
+Artifact: artifacts/models/best_model.joblib
+================================================================================
+
+1. EXECUTIVE SUMMARY & MODEL CAPABILITIES
+--------------------------------------------------------------------------------
+Champion Model Architecture:  Gradient Boosting Classifier
+Holdout Test Dataset Size:    5,000 samples (20 engineered features)
+Precision-Recall AUC (PR-AUC): 0.8985 (Baseline prevalence: 6.86%)
+Receiver Operating Curve (ROC):0.9896
+Selected Optimal Threshold:   0.30 (Optimized strictly via Training Cross-Validation)
+
+2. PERFORMANCE COMPARISON: DEFAULT (0.50) VS OPTIMIZED THRESHOLD (0.30)
+--------------------------------------------------------------------------------
+Metric                  Default (0.50)    Optimized (0.30)    Improvement / Rationale
+--------------------------------------------------------------------------------
+Recall (Scams Caught):   76.68%            84.26%          +7.58% more frauds intercepted
+Precision (Alarm Trust): 82.70%            73.72%          Calibrated user friction
+F1-Score:               0.7958            0.7864          Balanced harmonic mean
+Specificity:             98.82%            97.79%          High legitimate retention
+False Positive Rate:      1.18%             2.21%          Benign transactions flagged
+False Negative Rate:     23.32%            15.74%          Uncaught scams leaking through
+
+3. CONFUSION MATRIX ANALYSIS (HOLDOUT TEST DATA)
+--------------------------------------------------------------------------------
+At Optimized Cutoff (0.30):
+  - True Negatives (TN):   4,554 (Legitimate payments processed smoothly)
+  - False Positives (FP):  103 (Legitimate transfers delayed for confirmation)
+  - False Negatives (FN):  54 (Scams that breached detection)
+  - True Positives (TP):   289 (Fraudulent transfers successfully blocked/warned)
+
+Why False Positives Occur:
+- Occur when legitimate users execute high-value transactions during late-night hours
+  or send payments to newly added hospital/service VPAs.
+- In pre-transaction UPI defense, an FP creates a mild 5-second cognitive cool-down confirmation,
+  which is an acceptable trade-off to protect life savings.
+
+Why False Negatives Are Dangerous:
+- UPI transfers authorized via PIN are instant, final, and non-reversible.
+- A single false negative can result in catastrophic financial loss for the victim.
+- Shifting the threshold to 0.30 reduced missed frauds from 80 down to 54.
+
+4. CROSS-VALIDATION THRESHOLD OPTIMIZATION MATRIX (TRAIN DATA ONLY)
+--------------------------------------------------------------------------------
+ Threshold  CV Precision  CV Recall  CV F1-Score  CV Specificity  CV FPR  CV FNR
+       0.2        0.7049     0.8820       0.7836          0.9728  0.0272  0.1180
+       0.3        0.7667     0.8427       0.8029          0.9811  0.0189  0.1573
+       0.4        0.8068     0.7968       0.8018          0.9859  0.0141  0.2032
+       0.5        0.8436     0.7582       0.7986          0.9896  0.0104  0.2418
+       0.6        0.8820     0.7021       0.7818          0.9931  0.0069  0.2979
+       0.7        0.9203     0.6387       0.7541          0.9959  0.0041  0.3613
+       0.8        0.9439     0.5761       0.7155          0.9975  0.0025  0.4239
+
+Selection Justification:
+The threshold was tuned strictly on 5-fold cross-validation out-of-fold training probabilities.
+A threshold of 0.30 was selected because it delivers superior fraud recall
+without triggering excessive false alarm fatigue.
+
+5. TOP PREDICTIVE FEATURES (RELATIVE IMPORTANCE WEIGHTS)
+--------------------------------------------------------------------------------
+   0. transaction_type_COLLECT_REQUEST: 0.5081 (50.81%)
+   1. suspicious_message            : 0.1395 (13.95%)
+   2. suspicious_activity_score     : 0.1088 (10.88%)
+   3. is_new_receiver               : 0.0657 (6.57%)
+   4. receiver_age_days             : 0.0491 (4.91%)
+   5. transaction_amount            : 0.0443 (4.43%)
+   6. failed_attempts               : 0.0260 (2.6%)
+   7. device_change                 : 0.0155 (1.55%)
+   8. transaction_hour              : 0.0141 (1.41%)
+   9. location_mismatch             : 0.0109 (1.09%)
+
+Domain Interpretation:
+1. 'suspicious_activity_score' and 'suspicious_message' dominate tree split gains,
+   confirming that social engineering text cues provide immediate discriminatory power.
+2. 'transaction_amount' and 'high_amount_flag' serve as secondary filters distinguishing
+   micro-payments from major fund-drain operations.
+3. 'transaction_type_COLLECT_REQUEST' provides essential channel risk differentiation.
+
+6. DIAGNOSTIC ERROR ANALYSIS PROFILE
+--------------------------------------------------------------------------------
+False Positives (N = 103):
+  - Mean Transaction Amount:   Rs 4,260.51
+  - New Receiver Proportion:   69.9%
+  - Collect Request Channel:   66.99%
+  - Suspicious Message Flag:   13.59%
+
+False Negatives (N = 54):
+  - Mean Transaction Amount:   Rs 3,266.96
+  - New Receiver Proportion:   51.85%
+  - Collect Request Channel:   48.15%
+  - Suspicious Message Flag:   18.52%
+
+Key Insight:
+Missed frauds (FNs) are predominantly low-ticket test transactions sent without obvious scam
+phrases to established-looking VPAs. This highlights the vital need for the dual-engine NLP + rule-based
+override implemented in our hybrid architecture.
+
+7. GENERATED VISUAL DIAGNOSTICS
+--------------------------------------------------------------------------------
+- reports/figures/confusion_matrix.png
+- reports/figures/roc_curve.png
+- reports/figures/precision_recall_curve.png
+- reports/figures/model_comparison.png
+- reports/figures/threshold_analysis.png
+- reports/figures/feature_importance.png
+================================================================================

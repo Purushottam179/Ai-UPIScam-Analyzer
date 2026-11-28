@@ -1,0 +1,90 @@
+================================================================================
+ADVANCED FEATURE ENGINEERING AUDIT REPORT
+Project: AI-Powered UPI Fraud Detection: Detect a Scam Before the User Sends Money
+Artifact: artifacts/feature_engineering.joblib
+================================================================================
+
+1. FEATURE COUNTS
+--------------------------------------------------------------------------------
+Original Feature Count (Raw): 10
+Newly Engineered Features:    8
+One-Hot Encoded Rail Dummies: 3
+Final Feature Count:          20
+
+2. NEWLY CREATED DOMAIN FEATURES & LOGIC
+--------------------------------------------------------------------------------
+1. high_amount_flag:
+   - Identifies unusually large transfer amounts.
+   - Threshold: Amount >= Rs 3,335.20 (90th percentile of training data).
+
+2. night_transaction:
+   - Identifies transactions during the high-risk late-night window (23:00 - 05:00).
+   - Logic: transaction_hour in [23, 0, 1, 2, 3, 4, 5].
+
+3. receiver_risk:
+   - Identifies newly registered beneficiary accounts often utilized as disposable cash-out mules.
+   - Threshold: receiver_age_days <= 21 days.
+
+4. transaction_frequency_risk:
+   - Captures high velocity bursts in daily sender payments.
+   - Threshold: sender_transaction_count >= 11.0 (90th percentile of training data).
+
+5. failed_attempt_risk:
+   - Captures authentication distress or repeated wrong inputs before transfer.
+   - Logic: failed_attempts >= 2.
+
+6. device_location_risk:
+   - Compound risk interaction: transaction initiated simultaneously with a hardware/SIM change
+     AND outside the primary geo-cluster.
+   - Logic: (device_change == 1) AND (location_mismatch == 1).
+
+7. new_receiver_high_amount:
+   - Compound high-risk heuristic: High-ticket transfer sent to a first-time beneficiary.
+   - Logic: (is_new_receiver == 1) AND (high_amount_flag == 1).
+
+8. suspicious_activity_score:
+   - Additive composite transparent risk score (Integer 0 to 8) summing active risk flags.
+   - Score = sum(high_amount_flag, night_transaction, receiver_risk, transaction_frequency_risk,
+                 failed_attempt_risk, device_location_risk, new_receiver_high_amount, suspicious_message).
+
+3. STATISTICAL THRESHOLDS (LEARNED STRICTLY ON TRAINING DATA)
+--------------------------------------------------------------------------------
+- high_amount_threshold_     : Rs 3,335.20
+- frequency_threshold_       : 11.0 transactions/day
+- young_receiver_cutoff_days : 21 days
+
+4. DATA LEAKAGE PREVENTION & VALIDATION
+--------------------------------------------------------------------------------
+- Target Leakage Check:       PASSED ('is_fraud' was excluded from all feature calculations).
+- Identifier Leakage Check:   PASSED ('transaction_id' was completely removed).
+- Test Set Contamination:     PASSED (Quantiles and thresholds fitted strictly on X_train).
+- Missing Values Introduced:  0 (0.00% across all engineered matrices).
+- Schema Consistency:         PASSED (Exact column match between X_train_engineered and X_test_engineered).
+
+5. DATASET PARTITIONS
+--------------------------------------------------------------------------------
+Training Engineered Matrix:   20,000 samples x 20 features (data/processed/X_train_engineered.csv)
+Testing Engineered Matrix:    5,000 samples x 20 features (data/processed/X_test_engineered.csv)
+
+Final Column Schema (20 features):
+   1. transaction_amount
+   2. transaction_hour
+   3. sender_transaction_count
+   4. receiver_age_days
+   5. is_new_receiver
+   6. location_mismatch
+   7. failed_attempts
+   8. device_change
+   9. suspicious_message
+  10. high_amount_flag
+  11. night_transaction
+  12. receiver_risk
+  13. transaction_frequency_risk
+  14. failed_attempt_risk
+  15. device_location_risk
+  16. new_receiver_high_amount
+  17. suspicious_activity_score
+  18. transaction_type_COLLECT_REQUEST
+  19. transaction_type_P2M
+  20. transaction_type_P2P
+================================================================================

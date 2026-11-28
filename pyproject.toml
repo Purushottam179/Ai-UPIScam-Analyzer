@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "upi-fraud-shield"
+version = "1.0.0"
+description = "AI-Powered UPI Fraud Detection: Detect a Scam Before the User Sends Money"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "UPI Fraud Shield Team"}
+]
+keywords = [
+    "upi",
+    "fraud-detection",
+    "cybersecurity",
+    "machine-learning",
+    "nlp",
+    "explainable-ai",
+    "streamlit",
+    "fintech"
+]
+dependencies = [
+    "numpy>=2.1.0",
+    "pandas>=2.2.3",
+    "scikit-learn>=1.5.2",
+    "imbalanced-learn>=0.12.4",
+    "xgboost>=2.1.2",
+    "joblib>=1.4.2",
+    "nltk>=3.9.1",
+    "matplotlib>=3.9.2",
+    "seaborn>=0.13.2",
+    "plotly>=5.24.1",
+    "streamlit>=1.39.0",
+    "fpdf2>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.7.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+exclude = [
+    ".git",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+    "reports/figures"
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # Line too long
+    "F401",  # Module imported but unused (re-exported or test imports)
+    "F541",  # f-string without placeholders
+    "E402",  # Module level import not at top of file
+    "F841",  # Local variable name assigned to but never used
+    "W291",  # Trailing whitespace
+    "W293",  # Blank line contains whitespace
+]

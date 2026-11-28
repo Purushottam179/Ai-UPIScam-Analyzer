@@ -1,0 +1,249 @@
+{
+    "selected_champion_model": "Gradient Boosting",
+    "features": [
+        "transaction_amount",
+        "transaction_hour",
+        "sender_transaction_count",
+        "receiver_age_days",
+        "is_new_receiver",
+        "location_mismatch",
+        "failed_attempts",
+        "device_change",
+        "suspicious_message",
+        "high_amount_flag",
+        "night_transaction",
+        "receiver_risk",
+        "transaction_frequency_risk",
+        "failed_attempt_risk",
+        "device_location_risk",
+        "new_receiver_high_amount",
+        "suspicious_activity_score",
+        "transaction_type_COLLECT_REQUEST",
+        "transaction_type_P2M",
+        "transaction_type_P2P"
+    ],
+    "feature_count": 20,
+    "timestamp": "2026-11-16 15:02:37",
+    "model_performance_summary": {
+        "Logistic Regression": {
+            "model_name": "Logistic Regression",
+            "cv_pr_auc": 0.8754,
+            "test_accuracy": 0.9408,
+            "test_precision": 0.5387,
+            "test_recall": 0.9534,
+            "test_f1": 0.6884,
+            "test_roc_auc": 0.9869,
+            "test_pr_auc": 0.8579,
+            "confusion_matrix": {
+                "tn": 4377,
+                "fp": 280,
+                "fn": 16,
+                "tp": 327
+            },
+            "best_params": {
+                "classifier__C": 1.0
+            },
+            "training_time_sec": 4.85
+        },
+        "Decision Tree": {
+            "model_name": "Decision Tree",
+            "cv_pr_auc": 0.8307,
+            "test_accuracy": 0.913,
+            "test_precision": 0.4388,
+            "test_recall": 0.9621,
+            "test_f1": 0.6027,
+            "test_roc_auc": 0.9804,
+            "test_pr_auc": 0.8548,
+            "confusion_matrix": {
+                "tn": 4235,
+                "fp": 422,
+                "fn": 13,
+                "tp": 330
+            },
+            "best_params": {
+                "max_depth": 8,
+                "min_samples_leaf": 25
+            },
+            "training_time_sec": 0.48
+        },
+        "Random Forest": {
+            "model_name": "Random Forest",
+            "cv_pr_auc": 0.8421,
+            "test_accuracy": 0.9422,
+            "test_precision": 0.547,
+            "test_recall": 0.9155,
+            "test_f1": 0.6848,
+            "test_roc_auc": 0.9849,
+            "test_pr_auc": 0.8586,
+            "confusion_matrix": {
+                "tn": 4397,
+                "fp": 260,
+                "fn": 29,
+                "tp": 314
+            },
+            "best_params": {
+                "max_depth": 8,
+                "n_estimators": 150
+            },
+            "training_time_sec": 3.45
+        },
+        "Gradient Boosting": {
+            "model_name": "Gradient Boosting",
+            "cv_pr_auc": 0.8969,
+            "test_accuracy": 0.973,
+            "test_precision": 0.827,
+            "test_recall": 0.7668,
+            "test_f1": 0.7958,
+            "test_roc_auc": 0.9896,
+            "test_pr_auc": 0.8985,
+            "confusion_matrix": {
+                "tn": 4602,
+                "fp": 55,
+                "fn": 80,
+                "tp": 263
+            },
+            "best_params": {
+                "learning_rate": 0.1,
+                "max_depth": 4,
+                "n_estimators": 150
+            },
+            "training_time_sec": 12.12
+        }
+    },
+    "optimal_threshold": 0.3,
+    "optimal_evaluation_metrics": {
+        "threshold": 0.3,
+        "accuracy": 0.9686,
+        "precision": 0.7372,
+        "recall": 0.8426,
+        "f1_score": 0.7864,
+        "roc_auc": 0.9896,
+        "pr_auc": 0.8985,
+        "specificity": 0.9779,
+        "fpr": 0.0221,
+        "fnr": 0.1574,
+        "confusion_matrix": {
+            "tn": 4554,
+            "fp": 103,
+            "fn": 54,
+            "tp": 289
+        }
+    },
+    "threshold_comparison": [
+        {
+            "Threshold": 0.2,
+            "CV Precision": 0.7049,
+            "CV Recall": 0.882,
+            "CV F1-Score": 0.7836,
+            "CV Specificity": 0.9728,
+            "CV FPR": 0.0272,
+            "CV FNR": 0.118
+        },
+        {
+            "Threshold": 0.3,
+            "CV Precision": 0.7667,
+            "CV Recall": 0.8427,
+            "CV F1-Score": 0.8029,
+            "CV Specificity": 0.9811,
+            "CV FPR": 0.0189,
+            "CV FNR": 0.1573
+        },
+        {
+            "Threshold": 0.4,
+            "CV Precision": 0.8068,
+            "CV Recall": 0.7968,
+            "CV F1-Score": 0.8018,
+            "CV Specificity": 0.9859,
+            "CV FPR": 0.0141,
+            "CV FNR": 0.2032
+        },
+        {
+            "Threshold": 0.5,
+            "CV Precision": 0.8436,
+            "CV Recall": 0.7582,
+            "CV F1-Score": 0.7986,
+            "CV Specificity": 0.9896,
+            "CV FPR": 0.0104,
+            "CV FNR": 0.2418
+        },
+        {
+            "Threshold": 0.6,
+            "CV Precision": 0.882,
+            "CV Recall": 0.7021,
+            "CV F1-Score": 0.7818,
+            "CV Specificity": 0.9931,
+            "CV FPR": 0.0069,
+            "CV FNR": 0.2979
+        },
+        {
+            "Threshold": 0.7,
+            "CV Precision": 0.9203,
+            "CV Recall": 0.6387,
+            "CV F1-Score": 0.7541,
+            "CV Specificity": 0.9959,
+            "CV FPR": 0.0041,
+            "CV FNR": 0.3613
+        },
+        {
+            "Threshold": 0.8,
+            "CV Precision": 0.9439,
+            "CV Recall": 0.5761,
+            "CV F1-Score": 0.7155,
+            "CV Specificity": 0.9975,
+            "CV FPR": 0.0025,
+            "CV FNR": 0.4239
+        }
+    ],
+    "top_features": [
+        {
+            "Feature": "transaction_type_COLLECT_REQUEST",
+            "Importance": 0.5081186391190363,
+            "Relative_Weight_Pct": 50.81
+        },
+        {
+            "Feature": "suspicious_message",
+            "Importance": 0.13945362413889922,
+            "Relative_Weight_Pct": 13.95
+        },
+        {
+            "Feature": "suspicious_activity_score",
+            "Importance": 0.1087675684559454,
+            "Relative_Weight_Pct": 10.88
+        },
+        {
+            "Feature": "is_new_receiver",
+            "Importance": 0.06569945208140794,
+            "Relative_Weight_Pct": 6.57
+        },
+        {
+            "Feature": "receiver_age_days",
+            "Importance": 0.04908969779429561,
+            "Relative_Weight_Pct": 4.91
+        },
+        {
+            "Feature": "transaction_amount",
+            "Importance": 0.04425070699664115,
+            "Relative_Weight_Pct": 4.43
+        },
+        {
+            "Feature": "failed_attempts",
+            "Importance": 0.02596592058586974,
+            "Relative_Weight_Pct": 2.6
+        },
+        {
+            "Feature": "device_change",
+            "Importance": 0.015539789999719533,
+            "Relative_Weight_Pct": 1.55
+        },
+        {
+            "Feature": "transaction_hour",
+            "Importance": 0.01414960411399059,
+            "Relative_Weight_Pct": 1.41
+        },
+        {
+            "Feature": "location_mismatch",
+            "Importance": 0.010899393804761391,
+            "Relative_Weight_Pct": 1.09
+        }
+    ]
+}

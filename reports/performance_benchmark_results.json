@@ -1,0 +1,184 @@
+{
+  "timestamp": "2026-11-17 15:14:35",
+  "environment": {
+    "python_version": "3.13.9",
+    "os": "win32"
+  },
+  "startup_imports": {
+    "Core Pandas & NumPy": 0.06,
+    "Scikit-Learn & Joblib": 1369.72,
+    "SHAP Explainer Module": 2510.53,
+    "Fraud Detector Service": 8.84,
+    "Message Analyzer Service": 2.54,
+    "Case Database Service": 5.41,
+    "Case Manager Service": 2.26,
+    "Monitoring Engine Service": 2.98,
+    "AI Assistant Service": 9.52,
+    "Streamlit UI Modules": 1797.27
+  },
+  "dataset_loading": {
+    "25,000 UPI Transactions (2.4 MB)": {
+      "mean_ms": 23.28,
+      "std_ms": 3.9,
+      "min_ms": 20.95,
+      "max_ms": 30.12,
+      "rows": 25000,
+      "throughput_rows_sec": 1073679.0
+    },
+    "6,000 Scam Messages (1.1 MB)": {
+      "mean_ms": 10.09,
+      "std_ms": 0.31,
+      "min_ms": 9.76,
+      "max_ms": 10.42,
+      "rows": 6000,
+      "throughput_rows_sec": 594886.0
+    },
+    "schema_validation_subsets": {
+      "1,000 rows validation": 0.03,
+      "5,000 rows validation": 0.01,
+      "10,000 rows validation": 0.01,
+      "25,000 rows validation": 0.01
+    }
+  },
+  "model_loading": {
+    "Gradient Boosting Champion (best_model.joblib)": {
+      "size_kb": 364.7,
+      "mean_ms": 4.34,
+      "min_ms": 3.85,
+      "max_ms": 5.08
+    },
+    "Feature Engineering Transformer (feature_engineering.joblib)": {
+      "size_kb": 0.8,
+      "mean_ms": 0.54,
+      "min_ms": 0.52,
+      "max_ms": 0.57
+    },
+    "NLP Model Bundle (message_model.joblib)": {
+      "size_kb": 95.3,
+      "mean_ms": 8.13,
+      "min_ms": 7.28,
+      "max_ms": 10.73
+    },
+    "Model Metadata JSON (model_metadata.json)": {
+      "size_kb": 7.3,
+      "mean_ms": 0.45,
+      "min_ms": 0.39,
+      "max_ms": 0.49
+    }
+  },
+  "transaction_inference": {
+    "iterations": 100,
+    "mean_ms": 5.936,
+    "std_ms": 0.655,
+    "median_ms": 5.784,
+    "p90_ms": 6.626,
+    "p95_ms": 7.039,
+    "p99_ms": 9.208,
+    "min_ms": 5.298,
+    "max_ms": 9.208,
+    "throughput_tx_sec": 168.5
+  },
+  "batch_scalability": {
+    "Batch Size 1": {
+      "total_ms": 6.31,
+      "per_txn_ms": 6.313,
+      "throughput_tx_sec": 158.4
+    },
+    "Batch Size 10": {
+      "total_ms": 57.14,
+      "per_txn_ms": 5.714,
+      "throughput_tx_sec": 175.0
+    },
+    "Batch Size 50": {
+      "total_ms": 289.99,
+      "per_txn_ms": 5.8,
+      "throughput_tx_sec": 172.4
+    },
+    "Batch Size 100": {
+      "total_ms": 617.29,
+      "per_txn_ms": 6.173,
+      "throughput_tx_sec": 162.0
+    },
+    "Batch Size 500": {
+      "total_ms": 3090.92,
+      "per_txn_ms": 6.182,
+      "throughput_tx_sec": 161.8
+    },
+    "Batch Size 1000": {
+      "total_ms": 6037.22,
+      "per_txn_ms": 6.037,
+      "throughput_tx_sec": 165.6
+    }
+  },
+  "message_analysis": {
+    "Short Benign Note (25 chars)": {
+      "char_length": 24,
+      "mean_ms": 0.405,
+      "median_ms": 0.392,
+      "p95_ms": 0.533,
+      "throughput_msgs_sec": 2469.4
+    },
+    "Medium Phishing Lure (145 chars)": {
+      "char_length": 129,
+      "mean_ms": 0.535,
+      "median_ms": 0.492,
+      "p95_ms": 0.831,
+      "throughput_msgs_sec": 1868.8
+    },
+    "Long Coercive SMS (350 chars)": {
+      "char_length": 312,
+      "mean_ms": 0.652,
+      "median_ms": 0.615,
+      "p95_ms": 0.96,
+      "throughput_msgs_sec": 1532.6
+    }
+  },
+  "database_operations": {
+    "Single Case Insertion": {
+      "iterations": 50,
+      "mean_ms": 0.366,
+      "median_ms": 0.138,
+      "min_ms": 0.131,
+      "max_ms": 9.852
+    },
+    "Case Query by Primary Key (Indexed)": {
+      "iterations": 50,
+      "mean_ms": 0.027,
+      "median_ms": 0.025
+    },
+    "Case Query by Transaction ID (Indexed)": {
+      "iterations": 50,
+      "mean_ms": 0.021,
+      "median_ms": 0.021
+    },
+    "Filtered Multi-Row Query (Across 50 cases)": {
+      "iterations": 50,
+      "mean_ms": 0.389,
+      "median_ms": 0.372
+    },
+    "Case Status Update with Timeline Write": {
+      "iterations": 25,
+      "mean_ms": 0.039,
+      "median_ms": 0.032
+    },
+    "Investigator Note Logging with Timeline Write": {
+      "iterations": 25,
+      "mean_ms": 0.033,
+      "median_ms": 0.027
+    }
+  },
+  "dashboard_rendering": {
+    "Cached Dataset Summary Extraction": {
+      "mean_ms": 73.407,
+      "median_ms": 0.012
+    },
+    "Donut Risk Chart Construction & Dark Theming": {
+      "mean_ms": 38.662,
+      "median_ms": 14.016
+    },
+    "Bar Fraud Rate Chart Construction & Dark Theming": {
+      "mean_ms": 14.158,
+      "median_ms": 14.062
+    }
+  }
+}

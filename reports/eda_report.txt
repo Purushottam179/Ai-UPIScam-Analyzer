@@ -1,0 +1,91 @@
+================================================================================
+EXPLORATORY DATA ANALYSIS (EDA) COMPREHENSIVE REPORT
+Project: AI-Powered UPI Fraud Detection: Detect a Scam Before the User Sends Money
+Source Dataset: data/raw/upi_transactions.csv
+================================================================================
+
+1. DATASET PROFILE & VOLUME
+--------------------------------------------------------------------------------
+Total Transactions:           25,000
+Total Feature Columns:        12
+Legitimate Transactions (0):  23,284 (93.14%)
+Fraudulent Transactions (1):  1,716 (6.86%)
+Class Imbalance Ratio:        1 : 13.6
+Missing Values:               0 (0.00%)
+
+2. TRANSACTION AMOUNT DISTRIBUTION (INR)
+--------------------------------------------------------------------------------
+Overall Mean Amount:          Rs 1,372.29
+Overall Median Amount:        Rs 498.34
+Standard Deviation:           Rs 2,858.36
+Interquartile Range (Q1 - Q3): Rs 200.29 - Rs 1,304.01
+Minimum - Maximum:            Rs 5.00 - Rs 77,308.04
+
+Legitimate Transactions:      Mean = Rs 1,066.66 | Median = Rs 443.96
+Fraudulent Transactions:      Mean = Rs 5,519.32 | Median = Rs 3,671.70
+
+Observation: Fraudulent transactions exhibit significantly higher average and median
+ticket sizes compared to routine daily retail spending.
+
+3. STATISTICAL OUTLIER DETECTION (IQR METHOD)
+--------------------------------------------------------------------------------
+Analyzed Feature:             'transaction_amount'
+Interquartile Range (IQR):    Rs 1,103.72
+Statistical Upper Threshold:  Rs 2,959.59
+Total Outlier Transactions:   2,813 (11.25% of total dataset)
+Fraudulent Outliers:          1,002
+Fraud Rate among Outliers:    35.62% (vs 6.86% population baseline)
+
+4. BEHAVIORAL FRAUD PATTERNS ACROSS CHANNELS
+--------------------------------------------------------------------------------
+A. Transaction Rail Vulnerability:
+  - COLLECT_REQUEST   : 2,906 total | 1,448 frauds | Fraud Rate = 49.83%
+  - P2M               : 12,651 total | 146 frauds | Fraud Rate = 1.15%
+  - P2P               : 9,443 total | 122 frauds | Fraud Rate = 1.29%
+
+Key Finding: COLLECT_REQUEST exhibits an overwhelmingly elevated fraud incident
+rate compared to standard P2M (merchant) and P2P transfers.
+
+B. High-Risk Binary Risk Indicators:
+  - is_new_receiver     : Flag=0 -> 4.5% fraud  |  Flag=1 -> 11.79% fraud
+  - location_mismatch   : Flag=0 -> 6.55% fraud  |  Flag=1 -> 11.9% fraud
+  - device_change       : Flag=0 -> 6.48% fraud  |  Flag=1 -> 11.73% fraud
+  - suspicious_message  : Flag=0 -> 4.31% fraud  |  Flag=1 -> 47.82% fraud
+
+Key Finding: The presence of suspicious lure messages ('cashback', 'electricity bill',
+'lottery') elevates fraud probability drastically. First-time transfers to new
+beneficiaries and device changes are also strong secondary risk multipliers.
+
+5. TEMPORAL ANOMALY DISCOVERY
+--------------------------------------------------------------------------------
+Peak Legitimate Hours:        09:00 to 22:00 (Business and evening shopping hours)
+High-Risk Temporal Window:    23:00 to 05:00 (Late Night / Early Morning)
+Observation: Fraud incidence triples during late-night hours when user vigilance is low.
+
+6. CORRELATION WITH TARGET VARIABLE ('is_fraud')
+--------------------------------------------------------------------------------
+   1. suspicious_message        : r = +0.4043
+   2. transaction_amount        : r = +0.3939
+   3. is_new_receiver           : r = +0.1351
+   4. failed_attempts           : r = +0.0959
+   5. device_change             : r = +0.0537
+   6. location_mismatch         : r = +0.0501
+   7. sender_transaction_count  : r = -0.0028
+   8. transaction_hour          : r = -0.0214
+   9. receiver_age_days         : r = -0.0506
+
+7. POTENTIALLY USEFUL PREDICTIVE FEATURES FOR ML
+--------------------------------------------------------------------------------
+1. transaction_type (One-Hot Encoded): Strongest categorical differentiator.
+2. suspicious_message: Highly correlated with malicious social engineering attempts.
+3. transaction_amount: Strong non-linear monotonic separation on higher values.
+4. is_new_receiver & receiver_age_days: Crucial for identifying mule cash-out accounts.
+5. location_mismatch & device_change: Core contextual flags for account takeover / spoofing.
+
+8. LIMITATIONS & ETHICAL CONSIDERATIONS
+--------------------------------------------------------------------------------
+- Correlation does not imply direct causation; anomalous patterns must be evaluated in
+  ensemble rather than isolated deterministic blocklists.
+- Models should weight false-positive cost carefully to prevent legitimate user friction
+  on genuinely high-value emergency transfers.
+================================================================================

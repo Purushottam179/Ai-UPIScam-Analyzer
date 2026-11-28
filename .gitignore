@@ -1,0 +1,111 @@
+# ==============================================================================
+# AI-Powered UPI Fraud Detection System - Git Ignore Configuration
+# ==============================================================================
+
+# Python Bytecode, Caching & Compiled Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing & Code Quality Caching
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache
+coverage.xml
+coverage.json
+reports/coverage.json
+reports/coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.tox/
+.nox/
+
+# Environment Variables & Private Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.cert
+*.id_rsa
+*.pfx
+
+# Local SQLite Databases Containing Runtime Data
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+data/cases.db
+
+# IDE & Editor Configuration
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# Temporary files & Scratch
+scratch/
+tmp/
+temp/
+*.tmp
+*.log
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Generated Processed Data (Reproducible via 'python -m src.data.preprocess')
+data/processed/*.csv
+!data/processed/.gitkeep
+
+# NOTE: The following directories contain baseline synthetic datasets,
+# pre-trained models, reports, and UI styles essential for running the app:
+# - data/raw/
+# - artifacts/
+# - assets/
+# - reports/

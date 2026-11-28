@@ -1,0 +1,53 @@
+================================================================================
+DATASET PROFILING AND AUDIT REPORT: AI-POWERED UPI FRAUD DETECTION
+Generated: Synthetic UPI Telemetry Engine
+File Destination: C:\Users\Purushottam\OneDrive\Desktop\scam\data\raw\upi_transactions.csv
+================================================================================
+
+1. DATASET VOLUME & CLASS DISTRIBUTION
+--------------------------------------------------------------------------------
+Total Transactions:           25,000
+Legitimate Transactions (0):  23,284 (93.14%)
+Fraudulent Transactions (1):  1,716 (6.86%)
+Class Imbalance Ratio:        1 : 13.6
+
+2. DATA INTEGRITY AUDIT
+--------------------------------------------------------------------------------
+Missing Values:               0 (0.00%)
+Duplicate Records:            0 (0.00%)
+Total Columns:                12
+Target Label:                 'is_fraud' (Binary: 0 = Legit, 1 = Fraud)
+
+3. SCHEMA & FEATURE SPECIFICATIONS
+--------------------------------------------------------------------------------
+ 1. transaction_id           : Unique alphanumeric identifier (Non-predictive index)
+ 2. transaction_amount       : Amount in INR (Log-normal distribution; Rs 5 - Rs 100,000)
+ 3. transaction_type         : Category ('P2P', 'P2M', 'COLLECT_REQUEST')
+ 4. transaction_hour         : Hour of payment execution (0 - 23, 24h format)
+ 5. sender_transaction_count : Cumulative transaction velocity in last 24 hours
+ 6. receiver_age_days        : Age of recipient VPA in days (Mule detection signal)
+ 7. is_new_receiver          : Binary flag (1 if first-time transfer to VPA, 0 otherwise)
+ 8. location_mismatch        : Binary flag (1 if geo/IP cluster deviates from sender profile)
+ 9. failed_attempts          : Consecutive failed authentication/PIN attempts in session
+10. device_change            : Binary flag (1 if device IMEI/fingerprint recently changed)
+11. suspicious_message       : Binary flag (1 if payment note contains scam lure keywords)
+12. is_fraud                 : Ground truth class label
+
+4. DATASET SOURCE
+--------------------------------------------------------------------------------
+Source Type: Synthetic Behavioral Simulation Engine
+Calibration: Modelled on documented Indian UPI fraud patterns (NPCI advisory vectors,
+             cybercrime reports on fake collect requests, lottery claims, electricity
+             bill threats, and mule account cash-outs).
+Noise Profile: Calibrated logistic latent risk model with Gaussian noise (sigma=0.65)
+              to avoid trivial linear separation and ensure generalized ML learning.
+
+5. DATASET LIMITATIONS & DISCLAIMERS
+--------------------------------------------------------------------------------
+1. Synthetic Nature: Simulated telemetry specifically generated for AI model development
+   and college-level national competition evaluation.
+2. Privacy Preserving: Contains no real human identity, bank account numbers, UPI PINs,
+   or proprietary core banking system (CBS) credentials.
+3. Network Scope: Does not capture switch-level network packet latency or inter-bank PSP
+   routing timeouts.
+================================================================================

@@ -1,0 +1,10 @@
+# Development & Verification Dependencies
+# AI-Powered UPI Fraud Detection System (Python 3.13 Compatible)
+
+pytest>=8.4.2
+pytest-cov>=7.1.0
+coverage>=7.17.3
+bandit>=1.9.4
+ruff>=0.8.0
+flake8>=7.1.1
+pylint>=3.3.0

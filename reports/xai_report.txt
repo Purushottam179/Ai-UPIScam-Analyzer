@@ -1,0 +1,83 @@
+================================================================================
+EXPLAINABLE ARTIFICIAL INTELLIGENCE (XAI) SHAP AUDIT REPORT
+Project: AI-Powered UPI Fraud Detection: Detect a Scam Before the User Sends Money
+Explainability Engine: TreeSHAP
+Base Value (Log-Odds Prior): -5.7588
+================================================================================
+
+1. WHAT EXPLAINABLE AI MEANS IN THIS SYSTEM
+--------------------------------------------------------------------------------
+In modern financial payment systems, a user cannot be expected to trust an arbitrary
+"blocked" or "suspicious" badge from an opaque machine learning model.
+Explainable AI (XAI) bridges mathematical probability and human cognition:
+- It deconstructs black-box gradient boosted tree decisions into quantifiable feature contributions.
+- It translates mathematical Shapley values into clear, factual plain-English advisories.
+- It empowers users to understand exactly WHY a transfer was flagged before they approve it.
+
+2. WHY SHAP (SHAPLEY ADDITIVE EXPLANATIONS) IS EMPLOYED
+--------------------------------------------------------------------------------
+SHAP is grounded in cooperative game theory (Lloyd Shapley, Nobel Memorial Prize):
+- Efficiency / Local Accuracy: The sum of feature contributions equals the difference
+  between the model output and the expected baseline output:
+      f(x) = E[f(X)] + sum(phi_i)
+- Missingness: Features that do not affect the output receive an attribution of 0.
+- Consistency: If a model changes so that a feature's marginal contribution increases,
+  its assigned SHAP attribution will not decrease.
+
+3. GLOBAL FEATURE INFLUENCE RANKING (TOP 10 ATTRIBUTIONS)
+--------------------------------------------------------------------------------
+   0. transaction_type_COLLECT_REQUEST: Mean |SHAP| = 1.0021 (27.37%)
+   1. is_new_receiver                 : Mean |SHAP| = 0.6298 (17.2%)
+   2. suspicious_message              : Mean |SHAP| = 0.3604 (9.84%)
+   3. transaction_amount              : Mean |SHAP| = 0.3348 (9.15%)
+   4. receiver_age_days               : Mean |SHAP| = 0.3189 (8.71%)
+   5. suspicious_activity_score       : Mean |SHAP| = 0.2402 (6.56%)
+   6. device_change                   : Mean |SHAP| = 0.1937 (5.29%)
+   7. failed_attempts                 : Mean |SHAP| = 0.1767 (4.83%)
+   8. location_mismatch               : Mean |SHAP| = 0.1223 (3.34%)
+   9. night_transaction               : Mean |SHAP| = 0.1033 (2.82%)
+
+Global Interpretation:
+1. 'transaction_type_COLLECT_REQUEST' exerts the largest single push toward fraud classification,
+   reflecting the heavy concentration of scam attempts abusing inbound pull requests.
+2. 'suspicious_message' and 'suspicious_activity_score' act as strong multiplicative amplifiers.
+3. 'is_new_receiver' and 'receiver_age_days' anchor beneficiary trust boundaries.
+
+4. LOCAL EXPLANATION CASE STUDIES (HYPOTHETICAL TRANSACTIONS)
+--------------------------------------------------------------------------------
+Scenario: Normal Grocery Payment (Rs 250, Daytime) (P(Fraud) = 0.0005 -> [LOW RISK])
+    Factors Increasing Fraud Risk:
+      + Unusually rapid burst in 24-hour transaction frequency by sender.
+      + Attribute 'Sender Transaction Count' increases fraud risk score.
+      + Recipient VPA registration age is <= 21 days.
+    Factors Decreasing Fraud Risk:
+      - Standard direct payment channel (not a pull/collect request).
+      - Beneficiary VPA has established, verified trust history with this user.
+      - Transaction amount (Rs 250.00) is within routine, expected daily spending boundaries.
+
+Scenario: Fake Electricity Bill Collect Request Scam (Rs 14,500) (P(Fraud) = 0.9963 -> [HIGH RISK])
+    Factors Increasing Fraud Risk:
+      + Inbound Collect Request rail received (common vector where scammers solicit PIN entry under the guise of refunds/cashback).
+      + Scam trigger keywords detected in accompanying payment note or SMS (e.g. lottery, overdue bill, refund, or KYC threat).
+      + Elevated compound anomaly score (5/8 active risk flags).
+    Factors Decreasing Fraud Risk:
+      - No prior failed authentication attempts in current session.
+      - Initiated from user's recognized primary hardware device.
+      - Transaction originated from user's standard geographical region.
+
+5. TECHNICAL EXPLAINER CONFIGURATION & FALLBACK METHOD
+--------------------------------------------------------------------------------
+Primary Explainer:            TreeSHAP (shap.TreeExplainer)
+Target Architecture:          sklearn.ensemble.GradientBoostingClassifier
+Active Engine:                TreeSHAP
+Fallback Architecture:        Marginal Feature Attribution (Evaluates probability shift
+                             relative to reference background baseline medians).
+Fallback Integrity:           Active if SHAP C-extensions or dependencies are uninstalled.
+
+6. SAVED VISUAL DIAGNOSTICS
+--------------------------------------------------------------------------------
+- reports/figures/shap_summary_plot.png
+- reports/figures/shap_bar_plot.png
+- reports/figures/shap_waterfall_plot.png
+- reports/figures/shap_feature_importance.png
+================================================================================

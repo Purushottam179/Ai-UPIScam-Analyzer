@@ -1,0 +1,69 @@
+================================================================================
+MACHINE LEARNING MODEL TRAINING & BENCHMARKING REPORT
+Project: AI-Powered UPI Fraud Detection: Detect a Scam Before the User Sends Money
+Selected Champion Model: Gradient Boosting
+================================================================================
+
+1. DATASET DIMENSIONS & CLASS IMBALANCE PROFILE
+--------------------------------------------------------------------------------
+Training Feature Matrix:      20,000 samples x 20 engineered features
+Testing Feature Matrix:       5,000 samples x 20 engineered features
+Training Legitimate (0):      18,627 (93.14%)
+Training Fraudulent (1):      1,373 (6.87%)
+Imbalance Ratio:              1 : 13.6
+Imbalance Strategy Employed:  Cost-Sensitive Learning (class_weight='balanced')
+                             Penalizes minority misclassification proportionally.
+
+2. ALGORITHMS TRAINED & HYPERPARAMETER TUNING
+--------------------------------------------------------------------------------
+Algorithms Evaluated:         Gradient Boosting, Random Forest, Logistic Regression, Decision Tree
+Validation Strategy:          Stratified 5-Fold Cross-Validation on Training Set
+Optimization Objective:       PR-AUC (Precision-Recall Area Under Curve / average_precision)
+Leakage Prevention:           Holdout test set (5,000 samples) was completely isolated
+                             during cross-validation and hyperparameter selection.
+
+Hyperparameters Selected:
+  - Gradient Boosting: {'learning_rate': 0.1, 'max_depth': 4, 'n_estimators': 150} (Trained in 12.12s)
+  - Random Forest: {'max_depth': 8, 'n_estimators': 150} (Trained in 3.45s)
+  - Logistic Regression: {'classifier__C': 1.0} (Trained in 4.85s)
+  - Decision Tree: {'max_depth': 8, 'min_samples_leaf': 25} (Trained in 0.48s)
+
+3. COMPREHENSIVE MODEL BENCHMARKING TABLE
+--------------------------------------------------------------------------------
+              Model  CV PR-AUC  PR-AUC  F1-Score  Recall  Precision  ROC-AUC  Accuracy
+  Gradient Boosting     0.8969  0.8985    0.7958  0.7668     0.8270   0.9896    0.9730
+      Random Forest     0.8421  0.8586    0.6848  0.9155     0.5470   0.9849    0.9422
+Logistic Regression     0.8754  0.8579    0.6884  0.9534     0.5387   0.9869    0.9408
+      Decision Tree     0.8307  0.8548    0.6027  0.9621     0.4388   0.9804    0.9130
+
+4. CHAMPION MODEL SELECTION & JUSTIFICATION
+--------------------------------------------------------------------------------
+Champion Model:               Gradient Boosting
+Test PR-AUC:                  0.8985 (Top ranked)
+Test F1-Score:                0.7958
+Test Recall (Fraud):          0.7668 (263 out of 343 frauds detected)
+Test Precision (Fraud):       0.8270
+Test ROC-AUC:                 0.9896
+
+Confusion Matrix (Holdout Test Set):
+  - True Negatives (Legit identified as Legit):     4,602
+  - False Positives (Legit flagged as Fraud):       55
+  - False Negatives (Fraud missed):                 80
+  - True Positives (Fraud successfully detected):   263
+
+Selection Rationale:
+In pre-transaction UPI fraud detection, raw accuracy is deeply misleading because
+a trivial dummy predictor achieves 93.14% accuracy while catching zero scams.
+Gradient Boosting was selected because it maximizes PR-AUC (0.8985)
+and delivers high fraud recall (76.7%) while maintaining
+robust precision, minimizing unnecessary friction for legitimate payments.
+
+5. GENERATED MODEL ARTIFACTS
+--------------------------------------------------------------------------------
+- artifacts/models/best_model.joblib
+- artifacts/models/logistic_regression.joblib
+- artifacts/models/decision_tree.joblib
+- artifacts/models/random_forest.joblib
+- artifacts/models/gradient_boosting.joblib
+- artifacts/models/model_metadata.json
+================================================================================

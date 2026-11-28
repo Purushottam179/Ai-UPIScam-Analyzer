@@ -1,0 +1,49 @@
+# ==============================================================================
+# AI-Powered UPI Fraud Detection System - Docker Compose Configuration
+# Orchestrates local container execution with persistent SQLite storage
+# ==============================================================================
+
+services:
+  upi-fraud-shield:
+    container_name: upi-fraud-shield
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: upi-fraud-shield:latest
+    ports:
+      - "8501:8501"
+    environment:
+      - PORT=8501
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+      - UPI_DATA_DIR=/app/data
+      - UPI_ARTIFACTS_DIR=/app/artifacts
+      - UPI_MODELS_DIR=/app/artifacts/models
+      - UPI_DB_PATH=/app/data/cases.db
+      - LOG_LEVEL=INFO
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      # Persistent volume for SQLite investigation database and dynamic case records
+      - upi_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "healthcheck.py", "--strict-http"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2048M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+volumes:
+  upi_data:
+    name: upi_fraud_shield_data
+    driver: local
